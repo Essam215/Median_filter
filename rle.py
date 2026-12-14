@@ -34,4 +34,18 @@ def rle_decode(data):
         for j in range(int(data[i])):
             original_text += data[i + 1]
     return original_text
+
+
+
+def rle_simple_decode(data):
+    decoded = ''
+    count = ''
     
+    for char in data:
+        if char.isdigit():
+            count += char
+        else:
+            decoded += char * int(count)
+            count = ''
+            
+    return decoded
