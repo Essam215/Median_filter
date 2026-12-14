@@ -1,9 +1,10 @@
 import cv2
-import numpy as np
-import imutils
+from pathlib import Path
 
-
-grey_image = cv2.imread('images.jfif', cv2.IMREAD_GRAYSCALE)
+image_path = Path(__file__).resolve().parent / 'images.jfif'
+grey_image = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
+if grey_image is None:
+    raise FileNotFoundError(f'Could not load image: {image_path}')
 
 rgb_image = cv2.cvtColor(grey_image, cv2.COLOR_GRAY2RGB)
 

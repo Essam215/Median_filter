@@ -1,7 +1,11 @@
 import cv2
 import numpy as np
+from pathlib import Path
 
-image = cv2.imread('images.jfif', cv2.COLOR_GRAY2BGR)
+image_path = Path(__file__).resolve().parent / 'images.jfif'
+image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+if image is None:
+    raise FileNotFoundError(f'Could not load image: {image_path}')
 hsv_image = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
 
 saturation_channel = hsv_image[:, :, 1]
