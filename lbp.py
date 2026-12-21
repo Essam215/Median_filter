@@ -1,28 +1,38 @@
 import cv2
+import numpy as np
 import matplotlib.pyplot as plt
 from skimage.feature import local_binary_pattern
 
-# Read image in grayscale
-image = cv2.imread("image.jpg", cv2.IMREAD_GRAYSCALE)
+image = cv2.imread("images.jfif", cv2.IMREAD_GRAYSCALE)
 
-# LBP parameters
-radius = 1
-points = 8 * radius
+raduis = 1
 
-# Apply LBP
-lbp = local_binary_pattern(image, points, radius, method="default")
+n_point = 8 * raduis
 
-# Show original and LBP images
-plt.figure(figsize=(10, 5))
+lbp = local_binary_pattern(image, n_point, raduis, method='uniform')
 
-plt.subplot(1, 2, 1)
-plt.imshow(image, cmap="gray")
-plt.title("Original Image")
-plt.axis("off")
+lbp_hist, _ = np.histogram(lbp.ravel(), bins=np.arange(0, n_point + 3))
 
-plt.subplot(1, 2, 2)
-plt.imshow(lbp, cmap="gray")
-plt.title("LBP Image")
-plt.axis("off")
+lbp_hist = lbp_hist.astype(float)
+lbp_hist /= (lbp_hist.sum() + 1e-6)
 
-plt.show()  
+
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 6))
+
+axes[0].imshow(image, cmap='gray')
+axes[0].set_title("Original Image")
+axes[0].axis("off")
+
+
+axes[1].imshow(lbp, cmap='gray')
+axes[1].set_title("LBP Image")
+axes[1].axis("off")
+
+
+axes[2].bar(np.arange(0, len(lbp_hist)), lbp_hist, color='red')
+axes[2].set_title("Local Binary Pattern")
+axes[2].set_xlabel("LBP Prototype #")
+axes[2].set_ylabel("% of Pixels")
+
+plt.show()
